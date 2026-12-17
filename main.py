@@ -1,0 +1,20 @@
+import os
+from pathlib import Path
+
+ENTRY = """Midnight Spicy Peanut Noodles (1 serving, 10 min)
+Ingredients: 1x85g instant noodles; 2 Tbsp (32g) peanut butter; 1 Tbsp soy sauce; 2 tsp rice vinegar or bottled lime juice; 1-2 tsp chili crisp or sambal; 1 tsp sugar; 1 egg; 2 Tbsp crushed roasted peanuts; 1 Tbsp frozen/dried scallions; 1/2 cup frozen peas (optional).
+1. In your eating bowl, whisk peanut butter, soy, vinegar/lime, chili and sugar to a thick paste.
+2. Boil 500ml water on high. Add noodles and peas; cook 2 min. Crack in egg, cover, lower heat and simmer 2 min, until white sets.
+3. Reserve 80ml (1/3 cup) noodle water, then drain noodles, peas and egg onto the paste.
+4. Add half the water; toss 30 seconds. Splash in more until glossy and coating, not soupy.
+5. Scatter peanuts and scallions; eat now.
+Pro tip: Use at most half the seasoning packet: soy and peanut butter already bring salt, and the full packet makes the sauce harsh."""
+
+def main() -> None:
+    assert 600 <= len(ENTRY) <= 950, len(ENTRY)
+    out_dir = Path(os.environ.get("OUTPUT_DIR", "/output"))
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "entry.txt").write_text(ENTRY, encoding="utf-8")
+
+if __name__ == "__main__":
+    main()
